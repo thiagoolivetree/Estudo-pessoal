@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estudo Pessoal</title>
+<meta name="description" content="Estudo pessoal da Bíblia no seu ritmo: texto diário, leitura por trilhas, Vida e Ministério, A Sentinela e JW Broadcasting.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14111c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudo">
+<style>
+:root{--bg:#14111c;--sf:#1e1a2a;--sf2:#2a2439;--tx:#ece8f5;--mu:#a59fb8;--ac:#b9a4ff;--ac2:#3a2f63;--ok:#8fd9a8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+h1{font-size:1.5rem;margin:0 0 2px;font-weight:650}
+h2{font-size:1.05rem;margin:0 0 4px;font-weight:600}
+p{margin:0 0 6px}
+.mu{color:var(--mu);font-size:.9rem}
+.card{background:var(--sf);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.chk{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--mu);background:none;color:var(--bg);font-size:16px;padding:0;cursor:pointer;transition:background .2s,border-color .2s}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+a.btn,button.btn{display:inline-block;background:var(--ac2);color:var(--ac);border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
+a.btn.main,button.btn.main{background:var(--ac);color:#1a1230;font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.wk{position:relative;display:flex;justify-content:space-between;margin:10px 0 4px}
+.wk:before{content:"";position:absolute;left:19px;right:19px;top:38px;height:4px;border-radius:4px;background:var(--sf2)}
+.wk .fill{position:absolute;left:19px;top:38px;height:4px;border-radius:4px;background:var(--ac);transition:width .5s}
+.dy{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mu);font:inherit;font-size:.8rem;cursor:pointer;padding:0;width:38px}
+.dy b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf2);color:var(--tx);font-weight:500;transition:background .3s,transform .2s}
+.dy.on b{background:var(--ac);color:#1a1230}
+.dy.hj b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}
+.dy.sel b{transform:scale(1.12)}
+.dy.fu{opacity:.45}
+input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1px solid transparent;border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{font-size:.9rem;color:var(--mu)}
+details summary{cursor:pointer;color:var(--mu)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:30%;background:var(--sf2);color:var(--mu);border:0;border-radius:12px;padding:10px 6px;font:inherit;font-size:.85rem;cursor:pointer}
+.seg button.on{background:var(--ac2);color:var(--ac)}
+.ph{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid transparent;color:var(--tx);border-radius:14px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.ph.cur{border-color:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--sf2)}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:.85rem;padding:10px 4px;border-radius:12px;cursor:pointer}
+nav button.on{color:var(--ac);background:var(--ac2)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const K="ep:v2";
+let S={nome:"",modo:"sug",ini:0,livre:1,read:{},last:[],days:{},weeks:{},months:{}};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const add=(s,n)=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
+const monday=s=>add(s,-((new Date(s+"T00:00").getDay()+6)%7));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const B=[["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cântico de Salomão",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oseias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miqueias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filêmon",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]];
+const PH=[["Conhecer Jesus","Marcos, Lucas, João e Mateus",[41,42,43,40]],
+["Atos e cartas","Do início da congregação às cartas",[44,57,63,64,65,53,56,61,50,51,55,52,59,60,62,48,49,54,58,47,45,46]],
+["Sabedoria","Salmos, Provérbios, Eclesiastes, Cântico e Jó",[19,20,21,22,18]],
+["Histórias","De Gênesis a Ester",[1,2,6,7,8,9,10,11,12,13,14,15,16,17]],
+["Leis e profetas","Levítico, Números, Deuteronômio e os profetas",[3,4,5,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]],
+["Fim","Apocalipse",[66]]];
+const chs=b=>Array.from({length:B[b-1][1]},(_,i)=>({b,n:B[b-1][0],c:i+1}));
+const key=x=>x.b+":"+x.c;
+const TOT=B.reduce((a,b)=>a+b[1],0);
+function books(){
+ if(S.modo==="bib")return B.map((_,i)=>i+1);
+ const r=PH.slice(S.ini).concat(PH.slice(0,S.ini)).flatMap(p=>p[2]);
+ return S.modo==="livre"?[S.livre].concat(r.filter(x=>x!==S.livre)):r;
+}
+const phaseOf=b=>PH.find(p=>p[2].includes(b));
+const nextCh=()=>books().flatMap(chs).find(x=>!S.read[key(x)]);
+const fz=q=>["jwlibrary:///finder?"+q,"https://www.jw.org/finder?"+q];
+const YM=(()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,p=n=>String(n).padStart(2,"0");return{y,w:""+y+p(m),mw:""+y+p(m%2?m:m-1)}})();
+const L={bib:(b,c)=>fz(`wtlocale=T&bible=${String(b).padStart(2,"0")}${String(c).padStart(3,"0")}001`),
+ txt:["jwlibrary:///finder?wtlocale=T&pub=es"+String(YM.y).slice(2),"https://wol.jw.org/pt/wol/h/r5/lp-t"],
+ mwb:fz("wtlocale=T&pub=mwb&issue="+YM.mw),w:fz("wtlocale=T&pub=w&issue="+YM.w),
+ bc:["jwlibrary:///finder?wtlocale=T&category=StudioMonthlyPrograms","https://www.jw.org/pt/biblioteca/videos/#pt/categories/StudioMonthlyPrograms"]};
+const dayO=d=>S.days[d]||{};
+const active=d=>{const o=dayO(d);return !!(o.t||o.c>0)};
+const wk=()=>{const m=monday(today());return S.weeks[m]||(S.weeks[m]={c:{},leit:""})};
+const mo=()=>{const k=today().slice(0,7);return S.months[k]||(S.months[k]={})};
+const chk=(on,a)=>`<button class="chk${on?" on":""}" data-a="${a}" aria-pressed="${!!on}" aria-label="Marcar">${on?"✓":""}</button>`;
+const btn=(l,t,m)=>`<a class="btn${m?" main":""}" href="${esc(l[1])}" data-jw="${esc(l[0])}" target="_blank" rel="noopener">${t}</a>`;
+const WI=[["vm","Leitura da semana (Vida e Ministério)"],["pr","Preparar as partes da reunião"],["se","Estudo de A Sentinela"],["re","Reuniões da semana"]];
+let tab="ini",sel=today(),arm=false;
+
+function line(){
+ const m=monday(today()),t=today(),ds=Array.from({length:7},(_,i)=>add(m,i)),L7=["S","T","Q","Q","S","S","D"];
+ let li=-1;ds.forEach((d,i)=>{if(active(d))li=i});
+ const c=wk().c,n=WI.filter(i=>c[i[0]]).length,pct=n/WI.length*100,o=dayO(sel);
+ const nome=new Date(sel+"T00:00").toLocaleDateString("pt-BR",{weekday:"long"});
+ return `<div class="card"><h2>Sua semana</h2>
+ <div class="wk"><div class="fill" style="width:calc((100% - 38px) * ${Math.max(li,0)/6})"></div>
+ ${ds.map((d,i)=>`<button class="dy${active(d)?" on":""}${d===t?" hj":""}${d===sel?" sel":""}${d>t?" fu":""}" data-a="sel${d}" aria-label="${d}"><span>${L7[i]}</span><b>${active(d)?"✓":+d.slice(8)}</b></button>`).join("")}</div>
+ <p class="mu" style="margin-top:8px">${nome}: texto diário ${o.t?"✓":"—"} · ${o.c||0} ${(o.c||0)===1?"capítulo":"capítulos"}</p>
+ <div class="bar"><i style="width:${pct}%"></i></div><p class="mu">${n} de ${WI.length} itens da semana</p></div>`;
+}
+const cTxt=()=>`<div class="card"><div class="row"><div class="grow"><h2>Texto diário</h2><p class="mu">O texto de hoje</p></div>${chk(dayO(today()).t,"tt")}</div>${btn(L.txt,"Abrir texto de hoje",1)}</div>`;
+function cBib(){
+ const x=nextCh(),c=dayO(today()).c||0,n=Object.keys(S.read).length,p=n/TOT*100;
+ return `<div class="card"><h2>Leitura da Bíblia</h2>${x?`<p style="font-size:1.2rem;margin:4px 0">${esc(x.n)} ${x.c}</p><p class="mu">${esc((phaseOf(x.b)||["Bíblia"])[0])} · hoje você leu ${c}</p>
+ ${btn(L.bib(x.b,x.c),"Abrir capítulo")}<button class="btn main" data-a="rd">${c?"Li mais um":"Li este capítulo"}</button>${S.last.length?`<button class="btn" data-a="undo">Desfazer</button>`:""}`:`<p>Você leu a Bíblia toda!</p>`}
+ <div class="bar"><i style="width:${p}%"></i></div><p class="mu">${n} de ${TOT} capítulos. No seu ritmo.</p></div>`;
+}
+const item=(k,t)=>`<div class="row" style="padding:6px 0"><div class="grow">${t}</div>${chk(wk().c[k],"w"+k)}</div>`;
+const cSem=()=>`<div class="card"><h2>Esta semana</h2>${WI.map(i=>item(i[0],i[1])).join("")}${btn(L.mwb,"Vida e Ministério")}${btn(L.w,"A Sentinela")}</div>`;
+const cMes=()=>`<div class="card"><div class="row"><div class="grow"><h2>JW Broadcasting</h2><p class="mu">Programa do mês</p></div>${chk(mo().bc,"mbc")}</div>${btn(L.bc,"Abrir programa do mês",1)}</div>`;
+
+function vIni(){
+ const dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ return `<h1>${S.nome?"Olá, "+esc(S.nome):"Estudo pessoal"}</h1><p class="mu">${dt}</p>${line()}${cTxt()}${cBib()}${cSem()}${cMes()}
+ <details class="card"><summary>Ajustes</summary><br><label>Seu nome</label><input data-f="nome" value="${esc(S.nome)}" autocomplete="off">
+ <button class="btn" data-a="rst">${arm?"Toque de novo para apagar tudo":"Apagar meus dados"}</button></details>`;
+}
+function vBib(){
+ const sg=(m,t)=>`<button class="${S.modo===m?"on":""}" data-a="m${m}">${t}</button>`;
+ const prog=p=>{const all=p[2].flatMap(chs),r=all.filter(x=>S.read[key(x)]).length;return [r,all.length]};
+ return `<h1>Bíblia</h1><p class="mu">Todos os 66 livros, na ordem que você escolher.</p>
+ <div class="card"><div class="seg">${sg("sug","Trilhas")}${sg("bib","Do começo ao fim")}${sg("livre","Livro livre")}</div>
+ ${S.modo==="livre"?`<label style="display:block;margin-top:10px">Começar por</label><select data-f="livre">${B.map((b,i)=>`<option value="${i+1}"${S.livre===i+1?" selected":""}>${b[0]}</option>`).join("")}</select>`:""}</div>
+ ${cBib()}
+ ${S.modo==="sug"?PH.map((p,i)=>{const [r,t]=prog(p);return `<button class="ph${S.ini===i?" cur":""}" data-a="ph${i}"><div class="row"><div class="grow"><b>${p[0]}</b><p class="mu" style="margin:0">${p[1]}</p></div><span class="mu">${r}/${t}</span></div><div class="bar"><i style="width:${r/t*100}%"></i></div></button>`}).join("")+`<p class="mu">Toque numa trilha para começar por ela. As outras vêm depois.</p>`:""}`;
+}
+function vSem(){
+ return `<h1>Semana</h1><p class="mu">Começa em ${new Date(monday(today())+"T00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</p>${line()}
+ <div class="card"><label>Leitura da semana (copie da apostila)</label><input data-f="wleit" value="${esc(wk().leit||"")}" placeholder="Ex.: Isaías 1–5" autocomplete="off"></div>${cSem()}`;
+}
+function vMes(){
+ const nome=new Date(today().slice(0,7)+"-01T00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ return `<h1>Mês</h1><p class="mu">${nome}</p>${cMes()}<div class="card"><label>O que mais te marcou?</label><textarea rows="4" data-f="mnote">${esc(mo().note||"")}</textarea></div>`;
+}
+function render(){
+ document.getElementById("app").innerHTML={ini:vIni,bib:vBib,sem:vSem,mes:vMes}[tab]();
+ document.getElementById("nav").innerHTML=[["ini","Início"],["bib","Bíblia"],["sem","Semana"],["mes","Mês"]].map(x=>`<button data-a="t${x[0]}" class="${tab===x[0]?"on":""}">${x[1]}</button>`).join("");
+}
+function dayR(){const t=today();return S.days[t]||(S.days[t]={})}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
+ if(a!=="rst")arm=false;
+ if(a==="tt"){const o=dayR();o.t=!o.t}
+ else if(a==="rd"){const x=nextCh();if(x){S.read[key(x)]=1;S.last.push(key(x));S.last=S.last.slice(-30);const o=dayR();o.c=(o.c||0)+1}}
+ else if(a==="undo"){const k=S.last.pop();if(k){delete S.read[k];const o=dayR();o.c=Math.max((o.c||0)-1,0)}}
+ else if(a.startsWith("sel")){sel=a.slice(3)}
+ else if(a.startsWith("tab")){}
+ else if(a.startsWith("t")){tab=a.slice(1)}
+ else if(a==="mbc"){const o=mo();o.bc=!o.bc}
+ else if(a.startsWith("ph")){S.modo="sug";S.ini=+a.slice(2)}
+ else if(a.startsWith("m")){S.modo=a.slice(1)}
+ else if(a.startsWith("w")){const c=wk().c,k=a.slice(1);c[k]=!c[k]}
+ else if(a==="rst"){if(arm){S={nome:"",modo:"sug",ini:0,livre:1,read:{},last:[],days:{},weeks:{},months:{}};arm=false}else{arm=true}}
+ save();render();
+});
+document.addEventListener("change",e=>{
+ const f=e.target.dataset&&e.target.dataset.f;if(!f)return;const v=e.target.value;
+ if(f==="nome")S.nome=v.trim();
+ else if(f==="livre")S.livre=+v;
+ else if(f==="wleit")wk().leit=v;
+ else if(f==="mnote")mo().note=v;
+ save();render();
+});
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a[data-jw]");if(!a)return;e.preventDefault();
+ const web=a.getAttribute("href");let left=false;const h=()=>{left=true};
+ document.addEventListener("visibilitychange",h,{once:true});window.addEventListener("pagehide",h,{once:true});window.addEventListener("blur",h,{once:true});
+ location.href=a.dataset.jw;
+ setTimeout(()=>{if(left||document.hidden)return;const w=window.open(web,"_blank");if(w){w.opener=null}else{location.href=web}},1500);
+});
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+</script>
+</body>
+</html>
