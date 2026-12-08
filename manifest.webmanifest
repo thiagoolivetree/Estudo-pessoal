@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Estudo Pessoal",
   "short_name": "Estudo",
   "description": "Leitura da Bíblia no seu ritmo, texto diário, Vida e Ministério, A Sentinela e JW Broadcasting.",
@@ -9,6 +10,7 @@
   "orientation": "portrait",
   "background_color": "#14111c",
   "theme_color": "#14111c",
+  "prefer_related_applications": false,
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

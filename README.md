@@ -4,7 +4,7 @@ App de estudo pessoal para celular (PWA). Leitura da Bíblia no ritmo de cada pe
 Vida e Ministério, A Sentinela e JW Broadcasting, com uma linha de progresso da semana.
 
 - Os dados ficam só no aparelho (localStorage, chave `ep:v2`). Nada é enviado para servidor.
-- Os links tentam abrir primeiro no JW Library e, se não abrir, caem no site jw.org.
+- No Android, os links da Bíblia, A Sentinela e Vida e Ministério abrem primeiro no JW Library; se o app não estiver instalado, abrem no site jw.org.
 - Funciona sem internet depois da primeira abertura (os links precisam de internet).
 
 ## Publicar no GitHub Pages
@@ -22,3 +22,10 @@ Abra o link no Chrome, toque nos três pontinhos e escolha **Instalar app** (ou 
 
 Troque os arquivos no repositório. Se mudar a lista de arquivos em `sw.js`, aumente o número em
 `CACHE` (ex.: `estudo-pessoal-v2`) para o celular baixar a versão nova.
+
+## Se não aparecer "Instalar app"
+
+1. Abra o endereço no **Chrome** (não dentro do WhatsApp, Instagram etc.) e confira que começa com `https://` e termina com `.github.io/...`.
+2. Teste estes endereços no navegador (troque pelo seu): `.../manifest.webmanifest`, `.../sw.js` e `.../icons/icon-512.png`. Se algum der "404", o arquivo ou a pasta `icons/` não foi enviado.
+3. Espere 1 a 2 minutos depois de ativar o Pages, feche a aba e abra de novo.
+4. No menu do Chrome, "Instalar app" é diferente de "Adicionar à tela inicial" (que só cria um atalho).

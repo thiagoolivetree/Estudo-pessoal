@@ -84,12 +84,12 @@ function books(){
 }
 const phaseOf=b=>PH.find(p=>p[2].includes(b));
 const nextCh=()=>books().flatMap(chs).find(x=>!S.read[key(x)]);
-const fz=q=>["jwlibrary:///finder?"+q,"https://www.jw.org/finder?"+q];
+const fz=q=>{const u="https://www.jw.org/finder?"+q;return [u,u]};
 const YM=(()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,p=n=>String(n).padStart(2,"0");return{y,w:""+y+p(m),mw:""+y+p(m%2?m:m-1)}})();
 const L={bib:(b,c)=>fz(`wtlocale=T&bible=${String(b).padStart(2,"0")}${String(c).padStart(3,"0")}001`),
- txt:["jwlibrary:///finder?wtlocale=T&pub=es"+String(YM.y).slice(2),"https://wol.jw.org/pt/wol/h/r5/lp-t"],
+ get txt(){const d=new Date(),u=`https://wol.jw.org/pt/wol/dt/r5/lp-t/${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;return [u,u]},
  mwb:fz("wtlocale=T&pub=mwb&issue="+YM.mw),w:fz("wtlocale=T&pub=w&issue="+YM.w),
- bc:["jwlibrary:///finder?wtlocale=T&category=StudioMonthlyPrograms","https://www.jw.org/pt/biblioteca/videos/#pt/categories/StudioMonthlyPrograms"]};
+ bc:["","https://www.jw.org/pt/biblioteca/videos/#pt/categories/StudioMonthlyPrograms"]};
 const dayO=d=>S.days[d]||{};
 const active=d=>{const o=dayO(d);return !!(o.t||o.c>0)};
 const wk=()=>{const m=monday(today());return S.weeks[m]||(S.weeks[m]={c:{},leit:""})};
@@ -173,12 +173,12 @@ document.addEventListener("change",e=>{
  else if(f==="mnote")mo().note=v;
  save();render();
 });
+const AND=/Android/i.test(navigator.userAgent);
 document.addEventListener("click",e=>{
- const a=e.target.closest("a[data-jw]");if(!a)return;e.preventDefault();
- const web=a.getAttribute("href");let left=false;const h=()=>{left=true};
- document.addEventListener("visibilitychange",h,{once:true});window.addEventListener("pagehide",h,{once:true});window.addEventListener("blur",h,{once:true});
- location.href=a.dataset.jw;
- setTimeout(()=>{if(left||document.hidden)return;const w=window.open(web,"_blank");if(w){w.opener=null}else{location.href=web}},1500);
+ const a=e.target.closest("a[data-jw]");if(!a||!AND||!a.dataset.jw)return;
+ e.preventDefault();
+ const u=a.dataset.jw.replace(/^https:\/\//,""),web=a.getAttribute("href");
+ location.href="intent://"+u+"#Intent;scheme=https;package=org.jw.jwlibrary.mobile;S.browser_fallback_url="+encodeURIComponent(web)+";end";
 });
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
